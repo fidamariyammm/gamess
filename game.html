@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💌 Love Quiz 💌</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    h1 { color: #c9184a; }
+
+    /* ❤️ Lives */
+    .lives {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    /* Scene */
+    .scene {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    /* 🧍 Full-body cartoon */
+    .avatar {
+      width: 70px;
+      height: 150px;
+      transition: 0.8s;
+    }
+
+    .head {
+      width: 45px;
+      height: 45px;
+      background: #ffccaa;
+      border-radius: 50%;
+      margin: auto;
+    }
+
+    .body {
+      width: 55px;
+      height: 55px;
+      margin: auto;
+      border-radius: 10px;
+    }
+
+    .legs {
+      display: flex;
+      justify-content: space-between;
+      width: 45px;
+      margin: auto;
+    }
+
+    .leg {
+      width: 10px;
+      height: 40px;
+      background: #333;
+      border-radius: 5px;
+    }
+
+    .girl .body { background: #ff5c8a; }
+    .boy .body { background: #000; }
+
+    .girl.sad {
+      transform: translateY(5px);
+      opacity: 0.6;
+    }
+
+    .girl.walk-away {
+      transform: translateX(-400px);
+      opacity: 0;
+    }
+
+    /* Question */
+    .quiz {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      background: #c9184a;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a4133c;
+    }
+
+    /* 💔 Falling heart */
+    .drop-heart {
+      position: fixed;
+      top: 0;
+      font-size: 24px;
+      animation: fall 1.2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(600px);
+        opacity: 0;
+      }
+    }
+
+    /* Letter */
+    .letter {
+      display: none;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💖 Answer & Unlock My Love 💖</h1>
+
+<div class="lives" id="lives">❤️ ❤️ ❤️</div>
+
+<div class="scene">
+  <!-- Girl -->
+  <div class="avatar girl" id="girl">
+    <div class="head"></div>
+    <div class="body"></div>
+    <div class="legs">
+      <div class="leg"></div>
+      <div class="leg"></div>
+    </div>
+  </div>
+
+  <!-- Question -->
+  <div class="quiz" id="quiz"></div>
+
+  <!-- Boy -->
+  <div class="avatar boy">
+    <div class="head"></div>
+    <div class="body"></div>
+    <div class="legs">
+      <div class="leg"></div>
+      <div class="leg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="letter" id="letter">
+  <h2>💌 Hehehehe for knowing me  💌</h2>
+  <p>
+    I don't always say this out loud, but I hope you know this,
+     nee ente life il vannathn shesham it's become more calm.
+     like fights varumbo it's different but that's normal.
+     life is busy and days are fast but there's something that's constant in my mind,
+     and that's you.
+     No drama, no promises written in stars.
+     Just this ethereal feeling of choosing you every second of everyday. 
+  </p>
+</div>
+
+<script>
+  let lives = 3;
+  let qIndex = 0;
+
+  const questions = [
+    {
+      q: "What's my favorite color?",
+      options: ["Black", "Blue", "Red", "White", "Green"],
+      answer: "Black"
+    },
+    {
+      q: "What's my favorite book?",
+      options: ["Harry Potter and the Philosopher's Stone ", "Harry Potter and the Chamber of Secrets", "Harry Potter and the Prisoner of Azkaban", "Harry Potter and the Goblet of Fire ", "Harry Potter and the Order of The Phoenix"],
+      answer: "Harry Potter and the Prisoner of Azkaban"
+    },
+    {
+      q: "What's my favorite song?",
+      options: ["Kanmani Anbodu", "Vennilaavin", "Tum Hi Ho", "Uyire Uyire", "Thaniye"],
+      answer: "Kanmani Anbodu"
+    }
+  ];
+
+  function loadQuestion() {
+    girl.classList.remove("sad");
+
+    if (qIndex >= questions.length) {
+      quiz.style.display = "none";
+      letter.style.display = "block";
+      return;
+    }
+
+    let q = questions[qIndex];
+    quiz.innerHTML = `<p>${q.q}</p>`;
+
+    q.options.forEach(opt => {
+      quiz.innerHTML += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+    });
+  }
+
+  function checkAnswer(choice) {
+    if (choice === questions[qIndex].answer) {
+      qIndex++;
+      loadQuestion();
+    } else {
+      lives--;
+      updateLives();
+      girl.classList.add("sad");
+      dropHeart();
+
+      if (lives === 0) {
+        girl.classList.add("walk-away");
+        quiz.innerHTML = "<p>💔 You lost all chances…</p>";
+      }
+    }
+  }
+
+  function updateLives() {
+    livesDiv = "";
+    for (let i = 0; i < lives; i++) livesDiv += "❤️ ";
+    lives.innerHTML = livesDiv;
+  }
+
+  function dropHeart() {
+    let h = document.createElement("div");
+    h.className = "drop-heart";
+    h.innerText = "💔";
+    h.style.left = "50%";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
